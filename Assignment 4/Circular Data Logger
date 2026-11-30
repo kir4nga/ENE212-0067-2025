@@ -39,7 +39,6 @@ int main() {
             scanf("%d", &value);
             insertSample(value);
         } else if (choice == 2) {
-            printReadings:
             printSamples();
         }
     } while (choice != 3);
