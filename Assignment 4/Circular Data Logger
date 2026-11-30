@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+#define BUFFER_SIZE 5
+
+int buffer[BUFFER_SIZE];
+int head = 0;    // where the next value goes
+int count = 0;   // how many values are stored
+
+void insertSample(int value) {
+    buffer[head] = value;
+    head = (head + 1) % BUFFER_SIZE;
+    if (count < BUFFER_SIZE)
+        count++;
+}
+
+void printSamples() {
+    int start, i;
+
+    if (count < BUFFER_SIZE)
+        start = 0;       // not full yet: oldest is at index 0
+    else
+        start = head;    // full: oldest is the next one to be overwritten
+
+    printf("Oldest -> newest: ");
+    for (i = 0; i < count; i++)
+        printf("%d ", buffer[(start + i) % BUFFER_SIZE]);
+    printf("\n");
+}
+
+int main() {
+    int choice, value;
+
+    do {
+        printf("\n1. Insert sample\n2. Print samples\n3. Exit\nChoice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Enter sensor value: ");
+            scanf("%d", &value);
+            insertSample(value);
+        } else if (choice == 2) {
+            printReadings:
+            printSamples();
+        }
+    } while (choice != 3);
+
+    return 0;
+}
